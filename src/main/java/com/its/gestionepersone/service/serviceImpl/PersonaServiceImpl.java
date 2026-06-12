@@ -50,7 +50,7 @@ public class PersonaServiceImpl implements PersonaService {
     }
 
     @Override
-    public PersonaDto update(PersonaDto personaDto) {
+    public String update(PersonaDto personaDto) {
 
         Optional<Persona> personaOpt = personaRepository.findById(personaDto.getId());
         if (personaOpt.isPresent()) {
@@ -61,9 +61,9 @@ public class PersonaServiceImpl implements PersonaService {
             persona.setEmail(personaDto.getEmail());
             persona.setIndirizzo(personaDto.getIndirizzo());
             personaRepository.save(persona);
-        }
 
-        return personaDto;
+            return "persona modificata con successo";
+        } else return "persona non trovata";
     }
 
     @Override

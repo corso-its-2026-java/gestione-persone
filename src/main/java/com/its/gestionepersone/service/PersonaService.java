@@ -9,7 +9,7 @@ public interface PersonaService {
 
     PersonaDto create(PersonaDto personaDto);
 
-    PersonaDto update(PersonaDto personaDto);
+    String update(PersonaDto personaDto);
 
     String delete(Long id);
 }

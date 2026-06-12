@@ -14,8 +14,8 @@ public class PersonaController {
     @Autowired
     private PersonaService personaService;
 
-    @GetMapping("/{id}")
-    public List<PersonaDto> getPersone(@PathVariable Long id) {
+    @GetMapping
+    public List<PersonaDto> getPersone(@RequestParam(required = false) Long id) {
         return personaService.getPersone(id);
     }
 
@@ -25,7 +25,7 @@ public class PersonaController {
     }
 
     @PutMapping("modifica")
-    public PersonaDto updatePersona(@RequestBody PersonaDto personaDto) {
+    public String updatePersona(@RequestBody PersonaDto personaDto) {
         return personaService.update(personaDto);
     }
 
