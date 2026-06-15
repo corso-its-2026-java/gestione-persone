@@ -11,7 +11,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class PersonaDto {
 
-    Long id;
+    private Long id;
     private String nome;
     private String cognome;
     private String eta;
